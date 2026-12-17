@@ -1,0 +1,384 @@
+{
+  "profiles": [
+    {
+      "edition": "oQ3h",
+      "task": "code",
+      "memory": 13.96,
+      "runs": [
+        {
+          "tokens": 206,
+          "seconds": 4.404,
+          "decode": 53.83,
+          "stop": "stop",
+          "output_sha256": "6eeb6f8688c09866c221622218da92fe279d64819f911a818b48bdefc8dfe403"
+        },
+        {
+          "tokens": 206,
+          "seconds": 3.455,
+          "decode": 64.87,
+          "stop": "stop",
+          "output_sha256": "6eeb6f8688c09866c221622218da92fe279d64819f911a818b48bdefc8dfe403"
+        },
+        {
+          "tokens": 206,
+          "seconds": 3.616,
+          "decode": 61.72,
+          "stop": "stop",
+          "output_sha256": "6eeb6f8688c09866c221622218da92fe279d64819f911a818b48bdefc8dfe403"
+        }
+      ]
+    },
+    {
+      "edition": "oQ3h",
+      "task": "note",
+      "memory": 13.96,
+      "runs": [
+        {
+          "tokens": 110,
+          "seconds": 6.256,
+          "decode": 39.97,
+          "stop": "stop",
+          "output_sha256": "05ba0563a6806905e050312b693440e1d8058427177ae93e9af4422f360e045d"
+        },
+        {
+          "tokens": 110,
+          "seconds": 2.527,
+          "decode": 53.94,
+          "stop": "stop",
+          "output_sha256": "05ba0563a6806905e050312b693440e1d8058427177ae93e9af4422f360e045d"
+        },
+        {
+          "tokens": 110,
+          "seconds": 2.389,
+          "decode": 53.97,
+          "stop": "stop",
+          "output_sha256": "05ba0563a6806905e050312b693440e1d8058427177ae93e9af4422f360e045d"
+        }
+      ]
+    },
+    {
+      "edition": "oQ4e",
+      "task": "code",
+      "memory": 17.0,
+      "runs": [
+        {
+          "tokens": 206,
+          "seconds": 3.805,
+          "decode": 63.88,
+          "stop": "stop",
+          "output_sha256": "f86c229d454a7cab8493306d14d65a7fd3749786f01af281da3ca28bc75cd205"
+        },
+        {
+          "tokens": 206,
+          "seconds": 2.651,
+          "decode": 85.91,
+          "stop": "stop",
+          "output_sha256": "f86c229d454a7cab8493306d14d65a7fd3749786f01af281da3ca28bc75cd205"
+        },
+        {
+          "tokens": 206,
+          "seconds": 2.533,
+          "decode": 89.3,
+          "stop": "stop",
+          "output_sha256": "f86c229d454a7cab8493306d14d65a7fd3749786f01af281da3ca28bc75cd205"
+        }
+      ]
+    },
+    {
+      "edition": "oQ4e",
+      "task": "note",
+      "memory": 17.0,
+      "runs": [
+        {
+          "tokens": 120,
+          "seconds": 5.726,
+          "decode": 32.85,
+          "stop": "stop",
+          "output_sha256": "48fbf2af8e2a9a5828a56f7b62e53eb57c856c822da2f2b670bcabea476ce43d"
+        },
+        {
+          "tokens": 120,
+          "seconds": 2.278,
+          "decode": 67.95,
+          "stop": "stop",
+          "output_sha256": "48fbf2af8e2a9a5828a56f7b62e53eb57c856c822da2f2b670bcabea476ce43d"
+        },
+        {
+          "tokens": 120,
+          "seconds": 2.092,
+          "decode": 67.81,
+          "stop": "stop",
+          "output_sha256": "48fbf2af8e2a9a5828a56f7b62e53eb57c856c822da2f2b670bcabea476ce43d"
+        }
+      ]
+    },
+    {
+      "edition": "oQ4e-flash",
+      "task": "code",
+      "memory": 21.72,
+      "runs": [
+        {
+          "tokens": 206,
+          "seconds": 2.441,
+          "decode": 89.11,
+          "stop": "stop",
+          "output_sha256": "f86c229d454a7cab8493306d14d65a7fd3749786f01af281da3ca28bc75cd205"
+        },
+        {
+          "tokens": 206,
+          "seconds": 0.919,
+          "decode": 253.7,
+          "stop": "stop",
+          "output_sha256": "f86c229d454a7cab8493306d14d65a7fd3749786f01af281da3ca28bc75cd205"
+        },
+        {
+          "tokens": 206,
+          "seconds": 0.878,
+          "decode": 266.87,
+          "stop": "stop",
+          "output_sha256": "f86c229d454a7cab8493306d14d65a7fd3749786f01af281da3ca28bc75cd205"
+        }
+      ]
+    },
+    {
+      "edition": "oQ4e-flash",
+      "task": "note",
+      "memory": 21.72,
+      "runs": [
+        {
+          "tokens": 120,
+          "seconds": 1.583,
+          "decode": 85.53,
+          "stop": "stop",
+          "output_sha256": "48fbf2af8e2a9a5828a56f7b62e53eb57c856c822da2f2b670bcabea476ce43d"
+        },
+        {
+          "tokens": 120,
+          "seconds": 0.844,
+          "decode": 168.99,
+          "stop": "stop",
+          "output_sha256": "48fbf2af8e2a9a5828a56f7b62e53eb57c856c822da2f2b670bcabea476ce43d"
+        },
+        {
+          "tokens": 120,
+          "seconds": 0.811,
+          "decode": 176.63,
+          "stop": "stop",
+          "output_sha256": "48fbf2af8e2a9a5828a56f7b62e53eb57c856c822da2f2b670bcabea476ce43d"
+        }
+      ]
+    },
+    {
+      "edition": "oQ4h",
+      "task": "code",
+      "memory": 17.0,
+      "runs": [
+        {
+          "tokens": 206,
+          "seconds": 4.659,
+          "decode": 49.69,
+          "stop": "stop",
+          "output_sha256": "6eeb6f8688c09866c221622218da92fe279d64819f911a818b48bdefc8dfe403"
+        },
+        {
+          "tokens": 206,
+          "seconds": 3.686,
+          "decode": 61.49,
+          "stop": "stop",
+          "output_sha256": "6eeb6f8688c09866c221622218da92fe279d64819f911a818b48bdefc8dfe403"
+        },
+        {
+          "tokens": 206,
+          "seconds": 4.105,
+          "decode": 54.91,
+          "stop": "stop",
+          "output_sha256": "6eeb6f8688c09866c221622218da92fe279d64819f911a818b48bdefc8dfe403"
+        }
+      ]
+    },
+    {
+      "edition": "oQ4h",
+      "task": "note",
+      "memory": 17.0,
+      "runs": [
+        {
+          "tokens": 99,
+          "seconds": 9.567,
+          "decode": 23.21,
+          "stop": "stop",
+          "output_sha256": "85405ac8a5331ab106c85401aa8ee1cbf35522e86b4522c72e0ea25627159b10"
+        },
+        {
+          "tokens": 99,
+          "seconds": 2.427,
+          "decode": 51.22,
+          "stop": "stop",
+          "output_sha256": "85405ac8a5331ab106c85401aa8ee1cbf35522e86b4522c72e0ea25627159b10"
+        },
+        {
+          "tokens": 99,
+          "seconds": 2.576,
+          "decode": 51.49,
+          "stop": "stop",
+          "output_sha256": "85405ac8a5331ab106c85401aa8ee1cbf35522e86b4522c72e0ea25627159b10"
+        }
+      ]
+    },
+    {
+      "edition": "oQ5e",
+      "task": "code",
+      "memory": 19.87,
+      "runs": [
+        {
+          "tokens": 206,
+          "seconds": 3.806,
+          "decode": 63.88,
+          "stop": "stop",
+          "output_sha256": "04a3f929760057211ead1414df7a6e93516ab8d2a4cc4269a8ac12303bd5022c"
+        },
+        {
+          "tokens": 206,
+          "seconds": 3.213,
+          "decode": 71.41,
+          "stop": "stop",
+          "output_sha256": "04a3f929760057211ead1414df7a6e93516ab8d2a4cc4269a8ac12303bd5022c"
+        },
+        {
+          "tokens": 206,
+          "seconds": 3.359,
+          "decode": 71.52,
+          "stop": "stop",
+          "output_sha256": "04a3f929760057211ead1414df7a6e93516ab8d2a4cc4269a8ac12303bd5022c"
+        }
+      ]
+    },
+    {
+      "edition": "oQ5e",
+      "task": "note",
+      "memory": 19.87,
+      "runs": [
+        {
+          "tokens": 108,
+          "seconds": 5.03,
+          "decode": 33.01,
+          "stop": "stop",
+          "output_sha256": "34848ebdcc653363756e794697c0d8fc6cc4f605640e06d16c56721b50d281c8"
+        },
+        {
+          "tokens": 108,
+          "seconds": 2.195,
+          "decode": 65.01,
+          "stop": "stop",
+          "output_sha256": "34848ebdcc653363756e794697c0d8fc6cc4f605640e06d16c56721b50d281c8"
+        },
+        {
+          "tokens": 108,
+          "seconds": 2.254,
+          "decode": 65.62,
+          "stop": "stop",
+          "output_sha256": "34848ebdcc653363756e794697c0d8fc6cc4f605640e06d16c56721b50d281c8"
+        }
+      ]
+    },
+    {
+      "edition": "stock",
+      "task": "code",
+      "memory": 17.11,
+      "runs": [
+        {
+          "tokens": 206,
+          "seconds": 3.167,
+          "decode": 78.73,
+          "stop": "stop",
+          "output_sha256": "f86c229d454a7cab8493306d14d65a7fd3749786f01af281da3ca28bc75cd205"
+        },
+        {
+          "tokens": 206,
+          "seconds": 2.288,
+          "decode": 103.83,
+          "stop": "stop",
+          "output_sha256": "f86c229d454a7cab8493306d14d65a7fd3749786f01af281da3ca28bc75cd205"
+        },
+        {
+          "tokens": 206,
+          "seconds": 2.106,
+          "decode": 109.18,
+          "stop": "stop",
+          "output_sha256": "f86c229d454a7cab8493306d14d65a7fd3749786f01af281da3ca28bc75cd205"
+        }
+      ]
+    },
+    {
+      "edition": "stock",
+      "task": "note",
+      "memory": 17.11,
+      "runs": [
+        {
+          "tokens": 88,
+          "seconds": 3.201,
+          "decode": 55.75,
+          "stop": "stop",
+          "output_sha256": "db0d094e48599ac19b8f6ef3ef4c1a88b944fa9ea037d3e050642c739ad5db97"
+        },
+        {
+          "tokens": 88,
+          "seconds": 1.593,
+          "decode": 78.24,
+          "stop": "stop",
+          "output_sha256": "db0d094e48599ac19b8f6ef3ef4c1a88b944fa9ea037d3e050642c739ad5db97"
+        },
+        {
+          "tokens": 88,
+          "seconds": 1.418,
+          "decode": 79.35,
+          "stop": "stop",
+          "output_sha256": "db0d094e48599ac19b8f6ef3ef4c1a88b944fa9ea037d3e050642c739ad5db97"
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "tokens": 9186,
+      "ttft": 5.69,
+      "decode": 56.61,
+      "seconds": 7.11,
+      "answer": "Here is the summary for Project Cedar:\n\n*   **Scope:** The project approved 17 sites, while the 40-site plan was rejected.\n*   **Deliverable:** Lila is the owner responsible for delivering the playbook by the September 18 deadline.\n*   **Launch & Training:** The launch date remains open, and training is assigned to Petra."
+    },
+    {
+      "tokens": 34383,
+      "ttft": 15.93,
+      "decode": 42.92,
+      "seconds": 17.69,
+      "answer": "**Project Cedar Summary**\n\n- **Scope:** 17 sites approved; the original 40-site plan was rejected.\n- **Owner & Deliverable:** Lila is the owner and will deliver the playbook by **September 18**.\n- **Training & Launch:** Training is assigned to **Petra**; the launch date remains **open/TBD**."
+    },
+    {
+      "tokens": 65358,
+      "ttft": 30.62,
+      "decode": 34.12,
+      "seconds": 32.87,
+      "answer": "**Project Cedar Summary**\n\n- **Scope:** 17 sites approved; the original 40-site plan was rejected.\n- **Owner & Deliverable:** Lila is the project owner and will deliver the playbook by **September 18**.\n- **Training & Launch:** Training is assigned to **Petra**; the launch date remains **open/TBD**."
+    },
+    {
+      "tokens": 128730,
+      "ttft": 69.73,
+      "decode": 20.8,
+      "seconds": 73.41,
+      "answer": "**Project Cedar \u2014 Summary**\n\n- **Scope:** 17 sites approved; the original 40-site plan was rejected.\n- **Owner & Deliverable:** Lila is the owner and will deliver the playbook by **September 18**.\n- **Training & Launch:** Training is assigned to **Petra**; the launch date remains **open/TBD**."
+    },
+    {
+      "tokens": 256611,
+      "ttft": 274.18,
+      "decode": 14.02,
+      "seconds": 281.84,
+      "answer": "**Project Cedar**\n\n- **Scope:** 17 sites approved; the original 40-site plan was rejected.\n- **Owner & Deliverable:** Lila is responsible for delivering the playbook, due by **September 18**.\n- **Training & Launch:** Training is assigned to **Petra**. The launch date remains **open** (not yet set)."
+    },
+    {
+      "tokens": 517959,
+      "ttft": 1053.68,
+      "decode": 12.62,
+      "seconds": 1060.94,
+      "answer": "- **Scope:** 17 sites approved; the original 40-site plan was rejected.\n- **Owner & Deliverable:** Lila is the owner and will deliver the playbook by September 18.\n- **Training & Launch:** Training is assigned to Petra; the launch date remains open (not yet set)."
+    }
+  ]
+}

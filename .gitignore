@@ -1,0 +1,14 @@
+*.safetensors
+*.gguf
+*.log
+*.npz
+*.npz.json
+.DS_Store
+.env*
+.forge/
+.venv/
+__pycache__/
+downloads/
+outputs/
+source/
+*.building/

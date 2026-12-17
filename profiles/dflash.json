@@ -1,0 +1,11 @@
+{
+  "trust_remote_code": true,
+  "max_context_window": 65536,
+  "qwen4_ple_ssd_offload": true,
+  "enable_thinking": false,
+  "mtp_enabled": false,
+  "moe_expert_offload_enabled": false,
+  "moe_expert_offload_resident_fraction": 0.75,
+  "dflash_enabled": true,
+  "dflash_draft_quant_enabled": true
+}

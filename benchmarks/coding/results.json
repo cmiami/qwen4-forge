@@ -1,0 +1,102 @@
+{
+  "requests": 2176,
+  "steps": 1928,
+  "first": 1680,
+  "recovered": 242,
+  "failed": 6,
+  "cycles": 187,
+  "tokens": 369884,
+  "seconds": 7202.92,
+  "tasks": {
+    "latest": {
+      "requests": 194,
+      "steps": 194,
+      "first": 194,
+      "recovered": 0,
+      "failed": 0,
+      "cycles": 0,
+      "tokens": 20583
+    },
+    "pages": {
+      "requests": 274,
+      "steps": 194,
+      "first": 114,
+      "recovered": 80,
+      "failed": 0,
+      "cycles": 0,
+      "tokens": 44103
+    },
+    "buckets": {
+      "requests": 193,
+      "steps": 193,
+      "first": 193,
+      "recovered": 0,
+      "failed": 0,
+      "cycles": 0,
+      "tokens": 18541
+    },
+    "changes": {
+      "requests": 194,
+      "steps": 193,
+      "first": 192,
+      "recovered": 1,
+      "failed": 0,
+      "cycles": 0,
+      "tokens": 40626
+    },
+    "apply_batch": {
+      "requests": 194,
+      "steps": 193,
+      "first": 192,
+      "recovered": 1,
+      "failed": 0,
+      "cycles": 0,
+      "tokens": 21269
+    },
+    "merge": {
+      "requests": 193,
+      "steps": 193,
+      "first": 193,
+      "recovered": 0,
+      "failed": 0,
+      "cycles": 0,
+      "tokens": 39492
+    },
+    "rank": {
+      "requests": 275,
+      "steps": 193,
+      "first": 111,
+      "recovered": 82,
+      "failed": 0,
+      "cycles": 0,
+      "tokens": 43070
+    },
+    "snapshot": {
+      "requests": 194,
+      "steps": 193,
+      "first": 192,
+      "recovered": 0,
+      "failed": 1,
+      "cycles": 0,
+      "tokens": 20664
+    },
+    "inverse": {
+      "requests": 240,
+      "steps": 192,
+      "first": 144,
+      "recovered": 46,
+      "failed": 2,
+      "cycles": 0,
+      "tokens": 48704
+    },
+    "layers": {
+      "requests": 225,
+      "steps": 190,
+      "first": 155,
+      "recovered": 32,
+      "failed": 3,
+      "cycles": 187,
+      "tokens": 72832
+    }
+  }
+}

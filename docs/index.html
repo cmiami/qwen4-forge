@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen4 Forge · Apple Silicon measurements</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1f312e;background:#f8f8f2;font:17px/1.5 system-ui}main{max-width:980px;margin:auto;padding:4vw 5vw 80px}nav,header,footer{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}nav,footer{padding:18px 0;border-block:1px solid #c6cfc8}a{color:#075855}h1{font-size:clamp(40px,7vw,86px);letter-spacing:-.065em;margin:48px 0 8px;line-height:1}h2{font-size:27px;letter-spacing:-.03em}section{margin:46px 0}small,nav,button{font:14px/1.5 ui-monospace,monospace}button{color:inherit;cursor:pointer;padding:7px 14px;border:1px solid #456;background:none}button[aria-pressed=true]{color:white;background:#154941}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:12px 4px;border-bottom:1px solid #c6cfc8;text-align:right}td:first-child,th:first-child{text-align:left}th{font-size:13px;font-weight:600}td:nth-child(2){width:37%;background:linear-gradient(to right,#bae6d5 var(--w),transparent 0) left center/100% 56% no-repeat}p{max-width:75ch}output{font-weight:650}input{width:100%;accent-color:#154941}#summary{font-size:1.35em}footer{font-size:14px}@media(max-width:520px){td,th{font-size:12px}td:nth-child(2){width:24%}}
+</style>
+<main>
+<nav><strong>QWEN4 FORGE / LAB</strong><a href="https://github.com/cmiami/qwen4-forge">Source &amp; weights ↗</a></nav>
+<h1>Local inference<br>on a 36 GB Mac</h1>
+<p>Measured on an M5 Max with 32 GPU cores. Compare how the same prompts behaved with different weights and decoding settings.</p>
+<section>
+<header><h2>Warm generation speed</h2><div><button aria-pressed="true" id="code">Python</button><button aria-pressed="false" id="note">Meeting note</button></div></header>
+<table><thead><tr><th>Profile</th><th>Tokens / s</th><th>Elapsed (s)</th><th>Loaded GB</th></tr></thead><tbody></tbody></table>
+<p><small>Means of the second and third runs. Elapsed time includes prompt processing. Loaded memory excludes later peaks. DFlash disables expert offload. The other runs use Lightning MTP and 75% resident experts.</small></p>
+</section>
+<section>
+<h2>How long before the first token?</h2>
+<label for="length">Input size · <output id="count"></output></label>
+<input id="length" type="range" min="0" max="4" step="1" value="2">
+<p id="summary" aria-live="polite"></p>
+<p id="setup"></p>
+<p><small>One synthetic retrieval task per size. The prompt hides three project updates in unrelated records. The server adjusted residency under memory pressure. These are measurements, not interpolated estimates.</small></p>
+</section>
+<footer><a href="results.json">Raw performance data</a><a href="https://github.com/cmiami/qwen4-forge/blob/main/evaluations/matched.json">Bilingual responses</a><a href="https://github.com/cmiami/qwen4-forge/blob/main/MODEL_CARD.md">Model limitations</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const mean=(runs,key)=>runs.reduce((sum,row)=>sum+row[key],0)/runs.length;
+fetch('results.json').then(r=>r.json()).then(data=>{
+ function render(task){
+  for(const id of ['note','code'])el(id).setAttribute('aria-pressed',String(task===id));
+  const rows=data.profiles.filter(p=>p.task===task).map(p=>({...p,tps:mean(p.runs.slice(1),'decode'),s:mean(p.runs.slice(1),'seconds')})).sort((a,b)=>b.tps-a.tps);
+  const body=document.querySelector('tbody');body.replaceChildren();
+  for(const row of rows){
+   const tr=body.insertRow();
+   for(const item of [row.edition.replace('-flash',' + DFlash'),row.tps.toFixed(1),row.s.toFixed(2),row.memory?.toFixed(2)??'—'])tr.insertCell().textContent=item;
+   tr.style.setProperty('--w',100*row.tps/rows[0].tps+'%');
+  }
+ }
+ function show(){
+  const row=data.context[Number(el('length').value)];
+  el('count').value=row.tokens.toLocaleString('en-US')+' tokens';
+  el('summary').textContent=row.ttft+' s to first token · '+row.seconds+' s total · '+row.decode+' tokens/s';
+  el('setup').textContent=(row.tokens>300000?'10% resident experts, MTP off, caching off':row.tokens>150000?'35% resident experts, MTP on, caching on':'75% resident experts, MTP on, caching off')+'.';
+ }
+ el('length').max=data.context.length-1;el('length').oninput=show;
+ for(const id of ['code','note'])el(id).onclick=()=>render(id);
+ render('code');show();
+}).catch(()=>el('summary').textContent='Could not load the measurements. Serve this directory over HTTP or open the raw data link.');
+</script>
+</html>

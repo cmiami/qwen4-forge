@@ -1,0 +1,7 @@
+Qwen4 Forge is an independent community conversion.
+Qwen4-35B-A3B by the Qwen team, Alibaba
+https://huggingface.co/Qwen/Qwen4-35B-A3B
+Qwen4-35B-A3B-Uncensored-v2 by InterpreticAI
+https://huggingface.co/InterpreticAI/Qwen4-35B-A3B/tree/b2dfaa338fb39f15fef27a000041596ce1e84223
+Changes by Qwen4 Forge: mixed-precision quantization with oMLX, preservation of native MTP and vision tensors, updated configuration and weight index, and repartitioning for distribution.
+Original notices in accompanying files remain in effect. No upstream endorsement is implied.

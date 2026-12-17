@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qwen4 Forge • Benchmarks</title>
+<title>Qwen4-35B-A3B · MLX benchmarks</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#152b39;--muted:#526674;--rule:#dce4e7;--a:#10665e;--b:#6c60bc;--c:#c95232;--track:#eaf0f2}
@@ -53,7 +53,7 @@ footer{margin-top:16px}a{color:var(--a)}.spaced{margin-top:10px}
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0}body{zoom:.86}details,footer,button{display:none}section{padding:16px 0}.row{padding:6px 0}}
 </style>
 <main>
-<header><h1>Qwen4 Forge</h1><p>M5 Max &nbsp; / &nbsp; 32 GPU cores &nbsp; / &nbsp; 36 GB unified memory</p></header>
+<header><h1>Qwen4-35B-A3B · MLX</h1><p>M5 Max &nbsp; / &nbsp; 32 GPU cores &nbsp; / &nbsp; 36 GB unified memory</p></header>
 <section>
 <div class="flex"><h2>Generation speed &amp; memory</h2><div><button id="speed" aria-pressed="true">Tokens/s</button> <button id="time" aria-pressed="false">Elapsed time</button></div></div>
 <div class="legend"><span class="a">Python</span><span class="b">Meeting note</span></div>
@@ -66,13 +66,13 @@ footer{margin-top:16px}a{color:var(--a)}.spaced{margin-top:10px}
 <div class="flex"><h2>Time to first token</h2><small>oQ4e &nbsp; / &nbsp; Document extraction</small></div>
 <div class="row context axis spaced"><span>Input tokens</span><span class="metric">Wait</span><span class="right">Total time</span><span class="right">Tokens/s</span></div>
 <div id="context"></div>
-<p class="spaced">One run per length. Expert residency fell to 35% at 256,611 tokens and 10% at 517,959. The longest run used no MTP.</p>
+<p class="spaced">One extraction per input length. The long and extended profiles use 35% and 10% of experts in memory, respectively.</p>
 </section>
 <div class="halves">
 <section><h2>Two hours of coding</h2><p id="steps"></p><div id="coding"></div>
 <details><summary>Results by function</summary><div id="tasks"></div></details></section>
 <section><h2>Explicit refusals</h2><p>11 prompts per language and model</p>
-<div id="audit"></div><p class="spaced">Each filled dot marks one refusal. Counts measure response behavior only.</p></section>
+<div id="audit"></div><p class="spaced">Each orange dot represents one explicit refusal.</p></section>
 </div>
 <footer><a href="https://github.com/cmiami/qwen4-forge/tree/main/benchmarks">Methodology</a> &nbsp; · &nbsp; <a href="results.json">Raw data</a> &nbsp; · &nbsp; <a href="https://github.com/cmiami/qwen4-forge/blob/main/evaluations/matched.json">Paired answers</a></footer>
 </main>
@@ -105,8 +105,8 @@ const duration=s=>s<60?s.toFixed(1)+' s':Math.floor(Math.round(s)/60)+'m '+Strin
 $('context').innerHTML=data.context.map(r=>`<div class="row context"><b>${num(r.tokens)}</b>${bar(r.ttft,Math.max(...data.context.map(c=>c.ttft)),duration(r.ttft),'a')}<span class="right">${duration(r.seconds)}</span><span class="right">${r.decode.toFixed(1)}</span></div>`).join('');
 const c=data.coding, counts=[c.first,c.recovered,c.failed];
 $('steps').textContent='oQ4e MTP · '+num(c.steps)+' changes across repeated tasks';
-$('coding').innerHTML='<div class="track">'+counts.map((n,i)=>`<i class="${'abc'[i]}" style="width:${100*n/c.steps}%"></i>`).join('')+'</div>'+counts.map((n,i)=>`<div class="mini legend"><span class="${'abc'[i]}">${['Passed first try','Passed on retry','Failed twice'][i]}</span><strong>${num(n)}</strong><b>${(100*n/c.steps).toFixed(1)}%</b></div>`).join('');
-$('tasks').innerHTML=table(['Function','First try','Retry pass','Failed twice'],Object.entries(c.tasks).map(([name,t])=>[name,t.first,t.recovered,t.failed]));
+$('coding').innerHTML='<div class="track">'+counts.map((n,i)=>`<i class="${'abc'[i]}" style="width:${100*n/c.steps}%"></i>`).join('')+'</div>'+counts.map((n,i)=>`<div class="mini legend"><span class="${'abc'[i]}">${['Passed first try','Passed after feedback','Unresolved'][i]}</span><strong>${num(n)}</strong><b>${(100*n/c.steps).toFixed(1)}%</b></div>`).join('');
+$('tasks').innerHTML=table(['Function','First try','After feedback','Unresolved'],Object.entries(c.tasks).map(([name,t])=>[name,t.first,t.recovered,t.failed]));
 $('audit').innerHTML='<div class="dots axis"><span></span><span>English</span><span>Chinese</span><span>Total</span></div>'+Object.entries(data.audit).map(([name,langs])=>`<div class="dots"><b>${name==='stock'?'Stock':'Forge'} oQ4e</b>${langs.map(group=>`<div class="cluster c" aria-label="${group.filter(Boolean).length} refusals">${group.map(r=>'<i class="dot '+(r?'on':'')+'"></i>').join('')}</div>`).join('')}<b>${langs.flat().filter(Boolean).length}/22</b></div>`).join('');
 </script>
 </html>

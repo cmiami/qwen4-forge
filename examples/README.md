@@ -24,9 +24,17 @@ In an isolated Hermes profile choose a custom OpenAI-compatible provider, set th
 
 ## Optional DFlash profile
 
-Use the oQ4e target and the separate [DFlash2 draft](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2/tree/c5a9152602aa9af9165e518f1df3aa09688217fe). Check its license before use. Download into a sibling of the downloads directory to keep the draft separate from the targets. Stop the first server before switching.
+Use the oQ4e or oQ5e target and the separate [DFlash2 draft](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2/tree/c5a9152602aa9af9165e518f1df3aa09688217fe). Check its license before use. Download into a sibling of the downloads directory to keep the draft separate from the targets. Stop the first server before switching.
 
 ```sh
 hf download incoai/Qwen4-35B-A3B-DFlash2 --revision c5a9152602aa9af9165e518f1df3aa09688217fe --local-dir draft
 python conversion/serve.py downloads/Forge-oQ4e --profile dflash --draft draft
+```
+
+For oQ5e on the 36 GB M5 Max, use the same draft with the following settings. The aggressive preset reserves less RAM for other apps and can increase swap use. The default remains balanced.
+
+```sh
+python conversion/download.py oQ5e downloads/Forge-oQ5e
+export MODEL=Forge-oQ5e
+python conversion/serve.py downloads/Forge-oQ5e --profile dflash --draft draft --memory-guard aggressive
 ```

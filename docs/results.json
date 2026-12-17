@@ -281,6 +281,62 @@
       ]
     },
     {
+      "edition": "oQ5e-flash",
+      "task": "code",
+      "memory": 25.42,
+      "runs": [
+        {
+          "tokens": 206,
+          "seconds": 1.314,
+          "decode": 175.96,
+          "stop": "stop",
+          "output_sha256": "04a3f929760057211ead1414df7a6e93516ab8d2a4cc4269a8ac12303bd5022c"
+        },
+        {
+          "tokens": 206,
+          "seconds": 1.025,
+          "decode": 232.45,
+          "stop": "stop",
+          "output_sha256": "04a3f929760057211ead1414df7a6e93516ab8d2a4cc4269a8ac12303bd5022c"
+        },
+        {
+          "tokens": 206,
+          "seconds": 1.009,
+          "decode": 232.14,
+          "stop": "stop",
+          "output_sha256": "04a3f929760057211ead1414df7a6e93516ab8d2a4cc4269a8ac12303bd5022c"
+        }
+      ]
+    },
+    {
+      "edition": "oQ5e-flash",
+      "task": "note",
+      "memory": 25.42,
+      "runs": [
+        {
+          "tokens": 108,
+          "seconds": 1.994,
+          "decode": 60.23,
+          "stop": "stop",
+          "output_sha256": "34848ebdcc653363756e794697c0d8fc6cc4f605640e06d16c56721b50d281c8"
+        },
+        {
+          "tokens": 108,
+          "seconds": 0.916,
+          "decode": 142.47,
+          "stop": "stop",
+          "output_sha256": "34848ebdcc653363756e794697c0d8fc6cc4f605640e06d16c56721b50d281c8"
+        },
+        {
+          "tokens": 108,
+          "seconds": 0.812,
+          "decode": 165.06,
+          "stop": "stop",
+          "output_sha256": "34848ebdcc653363756e794697c0d8fc6cc4f605640e06d16c56721b50d281c8"
+        }
+      ]
+    },
+    {
       "edition": "stock",
       "task": "code",
       "memory": 17.11,

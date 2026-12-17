@@ -6,7 +6,7 @@ Four MLX quantizations of [InterpreticAI’s Qwen4-35B-A3B-Uncensored-v2](https:
 
 ## Performance on a 36 GB M5 Max
 
-**oQ4e** loads in 17 GB. **oQ3h** saves 3 GB. For short Python prompts, **oQ4e with [DFlash2](examples/README.md#optional-dflash-profile)** averaged 260 tokens/s at 21.72 GB.
+**oQ4e** loads in 17 GB. **oQ3h** saves 3 GB. With [DFlash2](examples/README.md#optional-dflash-profile), **oQ4e** averaged 260 tokens/s on the Python prompt at 21.72 GB and **oQ5e** averaged 232 tokens/s at 25.42 GB.
 
 ![On an M5 Max with 36 GB, oQ4e with DFlash2 generated 260.3 Python and 172.8 meeting-note tokens per second at 21.72 GB loaded. Native oQ4e MTP generated 87.6 and 67.9 at 17 GB.](docs/speed-memory.png)
 

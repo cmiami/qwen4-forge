@@ -14,7 +14,7 @@ python benchmarks/compare.py outputs/balanced --audit
 
 After a readiness prompt, the script alternates note and code requests three times at temperature zero. The [raw data](../docs/results.json) includes all three runs. The explorer averages the last two server-reported decode rates. Wall time includes prompt processing. The memory column uses the runtime’s loaded size estimate. It excludes subsequent cache growth and other applications.
 
-The [stock checkpoint](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp/tree/b2ba2a33a33b9885ec2795ad418bcf54735499d1) and Forge oQ4e used the same balanced settings for the [bilingual audit](../evaluations/README.md). Different conversion histories complicate attribution. The [DFlash run](../examples/README.md) used a 4-bit draft and disabled both expert offload and native MTP. The performance profile with 90% residency is experimental.
+The [stock checkpoint](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp/tree/b2ba2a33a33b9885ec2795ad418bcf54735499d1) and Forge oQ4e used the same balanced settings for the [bilingual audit](../evaluations/README.md). Different conversion histories complicate attribution. Both [DFlash2 profiles](../examples/README.md#optional-dflash-profile) used a 4-bit draft with expert offload and native MTP disabled. The oQ4e run used the balanced memory preset and oQ5e used aggressive. All six oQ5e response hashes matched their native MTP counterparts. The performance profile with 90% residency is experimental.
 
 ## Long context
 

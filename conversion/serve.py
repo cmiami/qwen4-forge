@@ -5,6 +5,8 @@ ap=argparse.ArgumentParser()
 ap.add_argument('model',type=Path)
 ap.add_argument('--profile',choices=['balanced','long','extended','performance','dflash'],default='balanced')
 ap.add_argument('--draft',type=Path)
+ap.add_argument('--memory-guard', choices=['balanced','aggressive'], default='balanced',
+                help='Aggressive reserves less memory for other applications and may increase swap.')
 ap.add_argument('--port',type=int,default=18081)
 args=ap.parse_args()
 model=args.model.resolve()
@@ -19,5 +21,5 @@ with tempfile.TemporaryDirectory(prefix='forge-serve-') as folder:
     root=Path(folder)
     (root/'model_settings.json').write_text(json.dumps({'version':4,'models':{model.name:opts}}))
     sys.exit(subprocess.call([Path(sys.executable).parent/'omlx','serve','--headless','--base-path',root,
-        '--host','127.0.0.1','--port',str(args.port),'--model-dir',model.parent,'--memory-guard','balanced',
+        '--host','127.0.0.1','--port',str(args.port),'--model-dir',model.parent,'--memory-guard',args.memory_guard,
         '--max-concurrent-requests','1',*([] if args.profile=='long' else ['--no-cache'])]))

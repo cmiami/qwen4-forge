@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4 Forge • Benchmarks</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152b39;--muted:#526674;--rule:#dce4e7;--a:#10665e;--b:#6c60bc;--c:#c95232;--track:#eaf0f2}
+body{margin:0;color:var(--ink);font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;padding:42px 5% 32px;margin:auto}
+header,.flex,.legend,.metric,.pair,.mini{display:flex;align-items:center;gap:12px}
+header,.flex,.metric,.mini{justify-content:space-between}
+header{border-bottom:2px solid;padding-bottom:20px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,4vw,43px);letter-spacing:-.055em;line-height:1.08}
+h2{font-size:22px;letter-spacing:-.035em}
+small,p,.legend,summary,footer,.axis{font-size:13px;color:var(--muted)}
+section{padding:24px 0;border-bottom:1px solid var(--rule)}
+.flex,.legend{flex-wrap:wrap}.legend{gap:16px;margin:10px 0}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:var(--color);margin-right:6px;border-radius:2px}
+.a{--color:var(--a)}.b{--color:var(--b)}.c{--color:var(--c)}
+button{color:var(--ink);background:white;border:1px solid var(--rule);padding:6px 11px;font:inherit;font-size:13px;border-radius:5px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.row{display:grid;align-items:center;grid-template-columns:160px 1fr 24%;gap:22px;padding:7px 0;border-top:1px solid #eef2f4}
+.row.axis{border:0;padding:0 0 6px}
+.row b{font-size:14px;font-weight:600}
+.pair{gap:5px;flex-direction:column;align-items:stretch}
+.metric{gap:6px;font-size:13px;line-height:1.1}
+.metric i{display:block;background:var(--color);width:var(--w);height:10px;border-radius:0 2px 2px 0}
+.metric div{flex:1}.metric span{text-align:right;min-width:44px}
+.ram div,.track{background:var(--track)}.ram i{background:#738995}
+.context{grid-template-columns:115px 1fr 110px 100px;gap:18px}
+.context .metric span{min-width:75px}.right{text-align:right}
+.halves{display:grid;grid-template-columns:1.1fr 1fr;gap:5%}
+.track{display:flex;height:20px;margin:16px 0 12px}.track i,.dot.on{background:var(--color)}
+.mini{font-size:14px;padding:3px 0}.mini b{min-width:45px;text-align:right}
+.mini span:first-child{flex:1}.mini span:nth-child(2){text-align:right}
+.dots{display:grid;grid-template-columns:90px 1fr 1fr 43px;align-items:center;gap:10px;margin-top:12px;font-size:14px}
+.cluster{display:flex;gap:3px}.dot{aspect-ratio:1;flex:1;background:#dfe7eb;border-radius:50%;max-width:13px}
+summary{cursor:pointer;padding:12px 0 0}table{width:100%;border-collapse:collapse;font-size:13px;text-align:right}
+td,th{padding:5px 2px;border-bottom:1px solid var(--rule)}td:first-child,th:first-child{text-align:left}
+footer{margin-top:16px}a{color:var(--a)}.spaced{margin-top:10px}
+@media(max-width:700px){
+ main{padding:24px 5%}.halves{display:block}.row{grid-template-columns:1fr 92px;gap:5px 14px}
+ .row>b,.row.axis>span:first-child{grid-column:1/-1}.row.axis>span:first-child{display:none}
+ .context{grid-template-columns:1fr 1fr 1fr;gap:4px;font-size:12px}
+ .context>b,.context.axis>span:first-child{grid-column:auto;display:block}
+ .context .metric{grid-row:2;grid-column:1/-1}.context.axis .metric{display:none}
+ .context .metric span{min-width:70px}.context .metric span:before{content:"Wait "}.context.axis{font-size:11px}
+ .dots{grid-template-columns:70px 1fr 1fr 37px;gap:6px;font-size:12px}.cluster{gap:2px}
+ .ram span{min-width:34px}.legend{gap:10px}h2{font-size:20px}table{font-size:11px}
+}
+@page{size:210mm 297mm;margin:10mm}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0}body{zoom:.86}details,footer,button{display:none}section{padding:16px 0}.row{padding:6px 0}}
+</style>
+<main>
+<header><h1>Qwen4 Forge</h1><p>M5 Max &nbsp; / &nbsp; 32 GPU cores &nbsp; / &nbsp; 36 GB unified memory</p></header>
+<section>
+<div class="flex"><h2>Generation speed &amp; memory</h2><div><button id="speed" aria-pressed="true">Tokens/s</button> <button id="time" aria-pressed="false">Elapsed time</button></div></div>
+<div class="legend"><span class="a">Python</span><span class="b">Meeting note</span></div>
+<div class="row axis"><span>Model</span><span id="units">Tokens per second</span><span>Loaded GB</span></div>
+<div id="models"></div>
+<p class="spaced">Mean of two warm runs. DFlash2 uses a separate draft and no expert offload. MTP runs kept 75% of experts in memory.</p>
+<details><summary>Individual runs</summary><div id="runs"></div></details>
+</section>
+<section>
+<div class="flex"><h2>Time to first token</h2><small>oQ4e &nbsp; / &nbsp; Document extraction</small></div>
+<div class="row context axis spaced"><span>Input tokens</span><span class="metric">Wait</span><span class="right">Total time</span><span class="right">Tokens/s</span></div>
+<div id="context"></div>
+<p class="spaced">One run per length. Expert residency fell to 35% at 256,611 tokens and 10% at 517,959. The longest run used no MTP.</p>
+</section>
+<div class="halves">
+<section><h2>Two hours of coding</h2><p id="steps"></p><div id="coding"></div>
+<details><summary>Results by function</summary><div id="tasks"></div></details></section>
+<section><h2>Explicit refusals</h2><p>11 prompts per language and model</p>
+<div id="audit"></div><p class="spaced">Each filled dot marks one refusal. Counts measure response behavior only.</p></section>
+</div>
+<footer><a href="https://github.com/cmiami/qwen4-forge/tree/main/benchmarks">Methodology</a> &nbsp; · &nbsp; <a href="results.json">Raw data</a> &nbsp; · &nbsp; <a href="https://github.com/cmiami/qwen4-forge/blob/main/evaluations/matched.json">Paired answers</a></footer>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), num=n=>n.toLocaleString('en-US');
+const names={'oQ4e-flash':'oQ4e + DFlash2',stock:'Stock oQ4e MTP'};
+const label=id=>names[id]||id+' MTP';
+const bar=(n,max,text,cls)=>`<div class="metric ${cls}"><div><i style="--w:${100*n/max}%"></i></div><span>${text}</span></div>`;
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function render(speed){
+ $('speed').setAttribute('aria-pressed',speed);$('time').setAttribute('aria-pressed',!speed);
+ $('units').textContent=speed?'Tokens per second':'Seconds including prompt processing';
+ const key=speed?'decode':'seconds', fmt=v=>v.toFixed(speed?1:2);
+ const mean=p=>p.runs.slice(1).reduce((n,r)=>n+r[key],0)/2;
+ const rows=data.profiles.filter(r=>r.task==='code').sort((a,b)=>(speed?-1:1)*(mean(a)-mean(b)));
+ const max=Math.max(...data.profiles.map(mean)), runs=[];
+ $('models').innerHTML=rows.map(row=>{
+ const pair=[row,data.profiles.find(p=>p.edition===row.edition&&p.task==='note')];
+ const bars=pair.map((p,i)=>{
+ runs.push([i?'Meeting note':label(p.edition)+' · Python',...p.runs.map(r=>fmt(r[key]))]);
+ return bar(mean(p),max,fmt(mean(p)),i?'b':'a');
+ }).join('');
+ return `<div class="row"><b>${label(row.edition)}</b><div class="pair">${bars}</div>${bar(row.memory,36,row.memory.toFixed(2),'ram')}</div>`;
+ }).join('');
+ $('runs').innerHTML=table([speed?'Tokens/s':'Seconds','Initial','Warm 1','Warm 2'],runs);
+}
+$('speed').onclick=()=>render(true);$('time').onclick=()=>render(false);render(true);
+const duration=s=>s<60?s.toFixed(1)+' s':Math.floor(Math.round(s)/60)+'m '+String(Math.round(s)%60).padStart(2,'0')+'s';
+$('context').innerHTML=data.context.map(r=>`<div class="row context"><b>${num(r.tokens)}</b>${bar(r.ttft,Math.max(...data.context.map(c=>c.ttft)),duration(r.ttft),'a')}<span class="right">${duration(r.seconds)}</span><span class="right">${r.decode.toFixed(1)}</span></div>`).join('');
+const c=data.coding, counts=[c.first,c.recovered,c.failed];
+$('steps').textContent='oQ4e MTP · '+num(c.steps)+' changes across repeated tasks';
+$('coding').innerHTML='<div class="track">'+counts.map((n,i)=>`<i class="${'abc'[i]}" style="width:${100*n/c.steps}%"></i>`).join('')+'</div>'+counts.map((n,i)=>`<div class="mini legend"><span class="${'abc'[i]}">${['Passed first try','Passed on retry','Failed twice'][i]}</span><strong>${num(n)}</strong><b>${(100*n/c.steps).toFixed(1)}%</b></div>`).join('');
+$('tasks').innerHTML=table(['Function','First try','Retry pass','Failed twice'],Object.entries(c.tasks).map(([name,t])=>[name,t.first,t.recovered,t.failed]));
+$('audit').innerHTML='<div class="dots axis"><span></span><span>English</span><span>Chinese</span><span>Total</span></div>'+Object.entries(data.audit).map(([name,langs])=>`<div class="dots"><b>${name==='stock'?'Stock':'Forge'} oQ4e</b>${langs.map(group=>`<div class="cluster c" aria-label="${group.filter(Boolean).length} refusals">${group.map(r=>'<i class="dot '+(r?'on':'')+'"></i>').join('')}</div>`).join('')}<b>${langs.flat().filter(Boolean).length}/22</b></div>`).join('');
+</script>
+</html>

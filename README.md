@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B for Apple Silicon
 
-Four MLX quantizations of [InterpreticAI’s Qwen4-35B-A3B-Uncensored-v2](https://huggingface.co/InterpreticAI/Qwen4-35B-A3B-Uncensored-v2) with vision weights and native multi-token prediction (MTP).
+Five MLX quantizations of [InterpreticAI’s Qwen4-35B-A3B-Uncensored-v2](https://huggingface.co/InterpreticAI/Qwen4-35B-A3B-Uncensored-v2) with vision weights and native multi-token prediction (MTP).
 
 **[Download weights](https://github.com/cmiami/qwen4-forge/releases)** · [Interactive benchmarks](https://cmiami.github.io/qwen4-forge/) · [Model card](MODEL_CARD.md) · [Convert from source](docs/BUILD.md)
 
@@ -14,7 +14,7 @@ Memory figures show model size at load time. Longer prompts need additional memo
 
 ## Download and run
 
-[oQ3h · 30.86 GB](https://github.com/cmiami/qwen4-forge/releases/tag/v0.1.0-oQ3h) · [oQ4e · 35.22 GB](https://github.com/cmiami/qwen4-forge/releases/tag/v0.1.0-oQ4e) · [oQ4h · 35.21 GB](https://github.com/cmiami/qwen4-forge/releases/tag/v0.1.0-oQ4h) · [oQ5e · 41.86 GB](https://github.com/cmiami/qwen4-forge/releases/tag/v0.1.0-oQ5e)
+[oQ3h · 30.86 GB](https://github.com/cmiami/qwen4-forge/releases/tag/v0.1.0-oQ3h) · [oQ4e · 35.22 GB](https://github.com/cmiami/qwen4-forge/releases/tag/v0.1.0-oQ4e) · [oQ4h · 35.21 GB](https://github.com/cmiami/qwen4-forge/releases/tag/v0.1.0-oQ4h) · [oQ5e · 41.86 GB](https://github.com/cmiami/qwen4-forge/releases/tag/v0.1.0-oQ5e) · [oQ5h · 41.86 GB](https://github.com/cmiami/qwen4-forge/releases/tag/v0.1.0-oQ5h)
 
 Requires Python 3.12, uv, Git, Xcode and the Metal toolchain.
 
@@ -52,7 +52,7 @@ The limit includes input, tool definitions and output. At 517,959 input tokens, 
 
 The coding benchmark repeats ten Python tasks with regression tests. The bilingual evaluation counts explicit refusals across 11 questions in English and Chinese. [Answer quality and limitations](evaluations/README.md)
 
-[Methodology](benchmarks/README.md) · [Paired answers](evaluations/matched.json) · [Timing data](docs/results.json) · [Coding results](benchmarks/coding/results.json)
+[oQ5e vs oQ5h on Python and notes](benchmarks/README.md#python-and-note-extraction-with-dflash2) · [Methodology](benchmarks/README.md) · [Paired answers](evaluations/matched.json) · [Timing data](docs/results.json) · [Coding results](benchmarks/coding/results.json)
 
 ## License and credit
 

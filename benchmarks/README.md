@@ -14,7 +14,7 @@ python benchmarks/compare.py outputs/balanced --audit
 
 After a readiness prompt, the script alternates note and code requests three times at temperature zero. The [raw data](../docs/results.json) includes all three runs. The explorer averages the last two server-reported decode rates. Wall time includes prompt processing. The memory column uses the runtime’s loaded size estimate. It excludes subsequent cache growth and other applications.
 
-The [stock checkpoint](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp/tree/b2ba2a33a33b9885ec2795ad418bcf54735499d1) and Forge oQ4e used the same balanced settings for the [bilingual audit](../evaluations/README.md). Different conversion histories complicate attribution. Both [DFlash2 profiles](../examples/README.md#optional-dflash-profile) used a 4-bit draft with expert offload and native MTP disabled. The oQ4e run used the balanced memory preset and oQ5e used aggressive. All six oQ5e response hashes matched their native MTP counterparts. The performance profile with 90% residency is experimental.
+The [stock checkpoint](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp/tree/b2ba2a33a33b9885ec2795ad418bcf54735499d1) and Forge oQ4e used the same balanced settings for the [bilingual audit](../evaluations/README.md). Different conversion histories complicate attribution. All three [DFlash2 profiles](../examples/README.md#optional-dflash-profile) used a 4-bit draft with expert offload and native MTP disabled. The oQ4e run used the balanced memory preset and both oQ5e and oQ5h used aggressive. All six oQ5e response hashes matched their native MTP counterparts. The performance profile with 90% residency is experimental.
 
 ## Long context
 
@@ -55,3 +55,18 @@ Each cycle builds a ten-function Python module. The model sees the accepted code
 | Unresolved | 6 | 0.3% |
 
 Two hours · 1,928 changes · 187 complete modules · 369,884 generated tokens · [Results by function](coding/results.json)
+
+## Python and note extraction with DFlash2
+
+Six Python functions and six structured notes per model. Each prompt gets one answer at temperature zero, with thinking off and a 1,200-token limit. Python functions must pass the supplied tests. Notes must match five fields exactly.
+
+| Model | Python, full reply | Python, first code block | Notes, full reply | Notes, first JSON block |
+| --- | ---: | ---: | ---: | ---: |
+| oQ5e | 3/6 | 6/6 | 3/6 | 4/6 |
+| oQ5h | 2/6 | 4/6 | 3/6 | 4/6 |
+
+Full replies allow a single enclosing Markdown fence. The first-block score ignores surrounding commentary. A repeat produced the same full-reply scores and supplied the answers for first-block scoring.
+
+oQ5h missed exact currency rounding and round-robin iteration. Both editions interpreted a withdrawn approval as zero approved stores and assigned a training volunteer to the checklist. These small samples measure specific behaviors.
+
+[Results by task](quality.json) · [Prompts and checks](quality.py). Run `python benchmarks/quality.py` in an isolated macOS environment with the same server and client settings as the short requests. The Python checks execute generated code under the coding sandbox.

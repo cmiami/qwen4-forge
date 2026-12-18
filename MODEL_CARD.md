@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B · MLX model card
 
-These four MLX checkpoints derive from [InterpreticAI’s v2 edit](https://huggingface.co/InterpreticAI/Qwen4-35B-A3B-Uncensored-v2/tree/b2dfaa338fb39f15fef27a000041596ce1e84223) of Qwen4-35B-A3B, a mixture-of-experts model. Forge applies mixed-precision quantization, preserves the vision and multi-token prediction weights, and repackages the tensors for distribution. No additional fine-tuning, data removal or political editing was performed here.
+These five MLX checkpoints derive from [InterpreticAI’s v2 edit](https://huggingface.co/InterpreticAI/Qwen4-35B-A3B-Uncensored-v2/tree/b2dfaa338fb39f15fef27a000041596ce1e84223) of Qwen4-35B-A3B, a mixture-of-experts model. Forge applies mixed-precision quantization, preserves the vision and multi-token prediction weights, and repackages the tensors for distribution. No additional fine-tuning, data removal or political editing was performed here.
 
 ## Intended use
 

@@ -26,7 +26,7 @@ def fetch(src,directory):
             print('verified',name,flush=True)
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
-    ap.add_argument('edition',choices=['oQ4e','oQ3h','oQ4h','oQ5e'])
+    ap.add_argument('edition',choices=['oQ4e','oQ3h','oQ4h','oQ5e','oQ5h'])
     ap.add_argument('output')
     args=ap.parse_args()
     base=f'https://github.com/cmiami/qwen4-forge/releases/download/v0.1.0-{args.edition}/'

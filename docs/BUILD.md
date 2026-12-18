@@ -16,7 +16,7 @@ python conversion/package.py outputs/local-oQ4e downloads/Forge-oQ4e
 
 The source script downloads about 114 GB. It checks SHA-256 digests for all tracked files. Review the Python tokenizer and processor files before using them. The converter and the server enable trusted model code. Use a dedicated download directory and only checkpoints you trust.
 
-The converter streams layers, keeps vision and MTP tensors, and calibrates on the built-in oMLX corpus. The calibration cache belongs to one source and toolchain. To run a separate calibration choose a new path with `--calibration`. oQ3h and oQ4h enable trellis quantization. oQ5e uses the enhanced affine pipeline. Substitute the edition in all paths and in the final positional argument to convert.py.
+The converter streams layers, keeps vision and MTP tensors, and calibrates on the built-in oMLX corpus. The calibration cache belongs to one source and toolchain. To run a separate calibration choose a new path with `--calibration`. oQ3h, oQ4h and oQ5h enable trellis quantization. oQ5e uses the enhanced affine pipeline. Substitute the edition in all paths and in the final positional argument to convert.py.
 
 Packaging preserves raw tensor values while splitting large weights into safetensors files below the GitHub asset size limit. It reads every output tensor back and compares its digest with the input. Checksums verify a particular distribution. Rebuilding on a different runtime or GPU may produce different bytes.
 

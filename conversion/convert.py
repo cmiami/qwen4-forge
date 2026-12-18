@@ -30,7 +30,7 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('source',type=Path)
     ap.add_argument('output',type=Path)
-    ap.add_argument('edition',choices=['oQ3h','oQ4h','oQ4e','oQ5e'])
+    ap.add_argument('edition',choices=['oQ3h','oQ4h','oQ4e','oQ5e','oQ5h'])
     ap.add_argument('--calibration',type=Path,default=Path('calibration.npz'))
     args=ap.parse_args()
     src=args.source.resolve()

@@ -79,7 +79,7 @@ footer{margin-top:16px}a{color:var(--a)}.spaced{margin-top:10px}
 <script>
 const data=/*DATA*/;
 const $=id=>document.getElementById(id), num=n=>n.toLocaleString('en-US');
-const names={'oQ4e-flash':'oQ4e + DFlash2','oQ5e-flash':'oQ5e + DFlash2',stock:'Stock oQ4e MTP'};
+const names={'oQ4e-flash':'oQ4e + DFlash2','oQ5h-flash':'oQ5h + DFlash2','oQ5e-flash':'oQ5e + DFlash2',stock:'Stock oQ4e MTP'};
 const label=id=>names[id]||id+' MTP';
 const bar=(n,max,text,cls)=>`<div class="metric ${cls}"><div><i style="--w:${100*n/max}%"></i></div><span>${text}</span></div>`;
 const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';

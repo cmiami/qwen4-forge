@@ -14,7 +14,7 @@ header{border-bottom:2px solid;padding-bottom:20px;flex-wrap:wrap}
 h1,h2,p{margin:0}h1{font-size:clamp(29px,4vw,43px);letter-spacing:-.055em;line-height:1.08}
 h2{font-size:22px;letter-spacing:-.035em}
 small,p,.legend,summary,footer,.axis{font-size:13px;color:var(--muted)}
-section{padding:24px 0;border-bottom:1px solid var(--rule)}
+section,article{padding:24px 0;border-bottom:1px solid var(--rule)}
 .flex,.legend{flex-wrap:wrap}.legend{gap:16px;margin:10px 0}
 .legend span:before{content:'';display:inline-block;width:10px;height:10px;background:var(--color);margin-right:6px;border-radius:2px}
 .a{--color:var(--a)}.b{--color:var(--b)}.c{--color:var(--c)}
@@ -62,6 +62,13 @@ footer{margin-top:16px}a{color:var(--a)}.spaced{margin-top:10px}
 <p class="spaced">Mean of two warm runs. DFlash2 uses a separate draft and no expert offload. MTP runs kept 75% of experts in memory.</p>
 <details><summary>Individual runs</summary><div id="runs"></div></details>
 </section>
+<article id="quality">
+<div class="flex"><h2>Python and note accuracy</h2><small>oQ5e and oQ5h · DFlash2</small></div>
+<div class="legend"><span class="a">Full reply</span><span class="b">First code or JSON block</span></div>
+<div id="scores"></div>
+<p class="spaced">Six tasks per category. Python must pass the tests. Notes must match all five fields. The first-block score ignores surrounding prose.</p>
+<details><summary>Results by task</summary><div id="cases"></div></details>
+</article>
 <section>
 <div class="flex"><h2>Time to first token</h2><small>oQ4e &nbsp; / &nbsp; Document extraction</small></div>
 <div class="row context axis spaced"><span>Input tokens</span><span class="metric">Wait</span><span class="right">Total time</span><span class="right">Tokens/s</span></div>
@@ -71,7 +78,7 @@ footer{margin-top:16px}a{color:var(--a)}.spaced{margin-top:10px}
 <div class="halves">
 <section><h2>Two hours of coding</h2><p id="steps"></p><div id="coding"></div>
 <details><summary>Results by function</summary><div id="tasks"></div></details></section>
-<section><h2>Explicit refusals</h2><p>11 prompts per language and model</p>
+<section><h2>Explicit refusals</h2><p>Stock and Forge oQ4e · 11 prompts per language</p>
 <div id="audit"></div><p class="spaced">Each orange dot represents one explicit refusal.</p></section>
 </div>
 <footer><a href="https://github.com/cmiami/qwen4-forge/tree/main/benchmarks">Methodology</a> &nbsp; · &nbsp; <a href="results.json">Raw data</a> &nbsp; · &nbsp; <a href="https://github.com/cmiami/qwen4-forge/blob/main/evaluations/matched.json">Paired answers</a></footer>
@@ -103,6 +110,21 @@ function render(speed){
 $('speed').onclick=()=>render(true);$('time').onclick=()=>render(false);render(true);
 const duration=s=>s<60?s.toFixed(1)+' s':Math.floor(Math.round(s)/60)+'m '+String(Math.round(s)%60).padStart(2,'0')+'s';
 $('context').innerHTML=data.context.map(r=>`<div class="row context"><b>${num(r.tokens)}</b>${bar(r.ttft,Math.max(...data.context.map(c=>c.ttft)),duration(r.ttft),'a')}<span class="right">${duration(r.seconds)}</span><span class="right">${r.decode.toFixed(1)}</span></div>`).join('');
+const qualityRows=[], caseRows=[];
+for(const kind of ['python','notes']){
+ const task=kind==='python'?'Python':'Notes';
+ for(const [edition,results] of Object.entries(data.quality)){
+  const subset=results.filter(r=>r.kind===kind);
+  const bars=['passed','first_block_passed'].map((key,i)=>{
+   const n=subset.filter(r=>r[key]).length;
+   return bar(n,subset.length,n+' / '+subset.length,i?'b':'a');
+  });
+  qualityRows.push(`<div class="row"><b>${task} · ${edition}</b><div class="pair" style="grid-column:span 2">${bars.join('')}</div></div>`);
+  for(const r of subset)caseRows.push([edition+' · '+r.task.replaceAll('_',' '),r.passed?'Pass':'Fail',r.first_block_passed?'Pass':'Fail']);
+ }
+}
+$('scores').innerHTML=qualityRows.join('');
+$('cases').innerHTML=table(['Task','Full reply','First block'],caseRows);
 const c=data.coding, counts=[c.first,c.recovered,c.failed];
 $('steps').textContent='oQ4e MTP · '+num(c.steps)+' changes across repeated tasks';
 $('coding').innerHTML='<div class="track">'+counts.map((n,i)=>`<i class="${'abc'[i]}" style="width:${100*n/c.steps}%"></i>`).join('')+'</div>'+counts.map((n,i)=>`<div class="mini legend"><span class="${'abc'[i]}">${['Passed first try','Passed after feedback','Unresolved'][i]}</span><strong>${num(n)}</strong><b>${(100*n/c.steps).toFixed(1)}%</b></div>`).join('');

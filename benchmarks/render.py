@@ -13,6 +13,7 @@ for profile in data["profiles"]:
     for run in profile["runs"]:
         del run["output_sha256"]
 data["coding"] = read("benchmarks/coding/results.json")
+data["quality"] = read("benchmarks/quality.json")
 audit = read("evaluations/matched.json")
 data["audit"] = {name: [[a["answers"][name]["explicit_refusal"] for a in audit
                          if a["id"].endswith("-" + lang)] for lang in ("en", "zh")]
